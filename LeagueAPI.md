@@ -36,16 +36,16 @@ LeagueAPI has 2 major parts:
 
 Riot API provides data related to players, that are evolving when you play. LeagueAPI offers a safe (all problems such as key's rate limit are handled)  wrapper on this Riot service. It is accessible from `league.riotAPI`. From there, you'll access many informations on:
 
-* [Champion Mastery](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Ranked/Leagues](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Server Status](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Match History](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Spectator/Live Game](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Summoners](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Verification Code](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Tournament Stub](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Tournament](https://github.com/Kelmatou/LeagueAPI/wiki) (Not available yet)
+* [Summoners](https://github.com/Kelmatou/LeagueAPI/wiki/Summoners)
+* [Spectator/Live Game](https://github.com/Kelmatou/LeagueAPI/wiki/Spectator---Live-Game)
+* [Ranked/Leagues](https://github.com/Kelmatou/LeagueAPI/wiki/Ranked---Leagues)
+* [Match History](https://github.com/Kelmatou/LeagueAPI/wiki/Match-History)
+* [Champion Mastery](https://github.com/Kelmatou/LeagueAPI/wiki/Champion-Mastery)
+* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki/Champions)
+* [Server Status](https://github.com/Kelmatou/LeagueAPI/wiki/Status)
+* [Verification Code](https://github.com/Kelmatou/LeagueAPI/wiki/Verification-Code)
+* [Tournament Stub](https://github.com/Kelmatou/LeagueAPI/wiki/Tournament-Stub)
+* [Tournaments](https://github.com/Kelmatou/LeagueAPI/wiki/Tournaments) (Not available yet)
 
 ### Custom Methods 
 
