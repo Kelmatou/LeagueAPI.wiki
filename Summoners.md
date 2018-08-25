@@ -1,0 +1,75 @@
+# Summoners
+
+Summoners are League of Legends players. Using Riot API will often require information such as SummonerId, AccountId or SummonerName.
+
+## Methods
+
+* Summoner(byName: String, on: Region)
+* SummonerByAccountId(accountId: AccountId, on: Region)
+* Summoner(by: SummonerId, on: Region)
+
+## Summoner (by Name)
+
+### Parameters
+
+* byName: Summoner's name, which is the same as in game name.
+* Region: The region where Summoner is playing.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(Summoner?, String?)`. Summoner contains all information about a summoner, such as summonerId, summonerAccountId. Result will be nil only if summoner with *byName* name was not found on this Region. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getSummoner(byName: "Sc0ra", on: .EUW) { (summoner, errorMsg) in
+    if let summoner = summoner {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## SummonerByAccountId
+
+### Parameters
+
+* AccountId: Summoner's accountId (not summonerId!).
+* Region: The region where Summoner is playing.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(Summoner?, String?)`. Summoner contains all information about a summoner, such as summonerId, summonerName. Result will be nil only if summoner with AccountId was not found on this Region. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getSummonerByAccountId(accountId: AccountId(30118463), on: .EUW) { (summoner, errorMsg) in
+    if let summoner = summoner {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## Summoner (by SummonerId)
+
+### Parameters
+
+* SummonerId: Represents the unique identifier of a summoner.
+* Region: The region where Summoner is playing.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(Summoner?, String?)`. Summoner contains all information about a summoner, such as summonerName, summonerAccountId. Result will be nil only if summoner with SummonerId was not found on this Region. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getSummoner(by: SummonerId(25868137), on: .EUW) { (summoner, errorMsg) in
+    if let summoner = summoner {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
