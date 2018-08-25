@@ -51,12 +51,12 @@ Riot API provides data related to players, that are evolving when you play. Leag
 
 Some League of Legends data only change with patches (champions, items...). Those data can be found directly with out created LeagueAPI instance `league`. You'll be able to get data on:
 
-* [Patch](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Profile Icons](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Items](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Summoner Spells](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Runes](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Patch](https://github.com/Kelmatou/LeagueAPI/wiki/Patch)
+* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki/Champions-(Detailed))
+* [Profile Icons](https://github.com/Kelmatou/LeagueAPI/wiki/Profile-Icons)
+* [Items](https://github.com/Kelmatou/LeagueAPI/wiki/Items)
+* [Summoner Spells](https://github.com/Kelmatou/LeagueAPI/wiki/Summoner-Spells)
+* [Runes](https://github.com/Kelmatou/LeagueAPI/wiki/Runes)
 
 ## Make LeagueAPI Grow Up!
 
