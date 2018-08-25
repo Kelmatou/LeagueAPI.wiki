@@ -9,11 +9,11 @@ If you can't find the answer to your question, do not hesitate opening an issue!
 
 ## 🚇 Go deeper 🚇
 
-* [Rate Limit](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Cache](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Logger](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Rate Limit](https://github.com/Kelmatou/LeagueAPI/wiki/Rate-Limit)
+* [Cache](https://github.com/Kelmatou/LeagueAPI/wiki/Cache)
+* [Logger](https://github.com/Kelmatou/LeagueAPI/wiki/Logger)
 
 ### Types
 
-* [Datetime](https://github.com/Kelmatou/LeagueAPI/wiki)
-* [Identifiers](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Datetime](https://github.com/Kelmatou/LeagueAPI/wiki/Datetime)
+* [Identifiers](https://github.com/Kelmatou/LeagueAPI/wiki/Identifiers)
