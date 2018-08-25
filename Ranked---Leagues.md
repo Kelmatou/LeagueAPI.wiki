@@ -1,0 +1,125 @@
+# Ranked / Leagues
+
+Leagues are group of summoners of the same skill level. The following methods can help getting some player statistics such as win rate or ranking level.
+
+## Methods
+
+* ChallengerLeague(for: Queue, on: Region)
+* MasterLeague(for: Queue, on: Region)
+* RankedPositions(for: SummonerId, on: Region)
+* RankedPosition(for: SummonerId, in: Queue, on: Region)
+* League(by: LeagueId, on: Region)
+
+## ChallengerLeague
+
+### Parameters
+
+* Queue: The ranked queue of desired challenger league. To create a Queue object, you'll be asked for an enum parameter containing *.Unknown*. Do not use this value or nil will be returned by initializer. This value is present only for internal usage and keeping compatibility with future Riot API queue values.
+* Region: The region of desired challenger league.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(League?, String?)`. League contains all league related informations and will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+guard let queue = Queue(.RankedSolo5V5) else { return }
+league.riotAPI.getChallengerLeague(for: queue, on: .EUW) { (league, errorMsg) in
+    if let league = league {
+        print("Success!")
+        }
+        else {
+            print("Request failed cause: \(errorMsg ?? "No error description")")
+        }
+}
+```
+
+## MasterLeague
+
+### Parameters
+
+* Queue: The ranked queue of desired master league. To create a Queue object, you'll be asked for an enum parameter containing *.Unknown*. Do not use this value or nil will be returned by initializer. This value is present only for internal usage and keeping compatibility with future Riot API queue values.
+* Region: The region of desired master league.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(League?, String?)`. League contains all league related informations and will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+guard let queue = Queue(.RankedSolo5V5) else { return }
+league.riotAPI.getMasterLeague(for: queue, on: .EUW) { (league, errorMsg) in
+    if let league = league {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## RankedPositions
+
+### Parameters
+
+* SummonerId: Represents the unique identifier of a summoner. See [Summoners](https://github.com/Kelmatou/LeagueAPI/wiki/Summoners) to get this identifier.
+* Region: The region where the summoner plays.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([RankedPosition]?, String?)`. RankedPosition array contains all summoner's ranked informations for all queues and will be nil only if summoner was not found on this region or has not played ranked games this season. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getRankedPositions(for: SummonerId(25868137), on: .EUW) { (rankedPositions, errorMsg) in
+    if let rankedPositions = rankedPositions {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## RankedPosition
+
+### Parameters
+
+* SummonerId: Represents the unique identifier of a summoner. See [Summoners](https://github.com/Kelmatou/LeagueAPI/wiki/Summoners) to get this identifier.
+* Queue: The ranked queue of desired league. To create a Queue object, you'll be asked for an enum parameter containing *.Unknown*. Do not use this value or nil will be returned by initializer. This value is present only for internal usage and keeping compatibility with future Riot API queue values.
+* Region: The region where the summoner plays.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(RankedPosition?, String?)`. RankedPosition contains all summoner's ranked informations for the specified queue and will be nil only if summoner was not found on this region or has not played ranked games in the specified queue this season. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+guard let queue = Queue(.RankedSolo5V5) else { return }
+league.riotAPI.getRankedPosition(for: SummonerId(25868137), in: queue, on: .EUW) { (rankedPosition, errorMsg) in
+    if let rankedPosition = rankedPosition {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## League
+
+### Parameters
+
+* LeagueId: Represents the unique identifier of a league. To get this identifier, you must request RankedPositions or RankedPosition first.
+* Region: The region where league with LeagueId exists.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(League?, String?)`. League contains all league related informations and will be nil only if league does not exists on the specified region. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getLeague(by: LeagueId("e817b750-fc49-11e7-97bd-c81f66dd0e0d"), on: .EUW) { (league, errorMsg) in
+    if let league = league {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
