@@ -1,0 +1,7 @@
+# Rate Limit
+
+LeagueAPI uses Riot API to get its data. This service can be very busy since it provides informations to official League client, League web site and other many big web sites. To ensure servers are never overcharged (which could lead to lags and negative experience for players), Riot enforces rate limitation for calls on its APIs.
+
+Since LeagueAPI is designed to offer a developer friendly experience, it handles key's limitations. Making requests often take a normal delay but if rate limit is reached, the framework will delay request until server authorizes new calls. For more details, there are two limitations: methods and region. With a developer key, you can make 20 requests per seconds to summoners in Europe West region. When limit is reached, you could then call summoners in Brazil region where your rate limit was not reached. But sometimes you're making too many requests to the same method, even on different regions. This could lead to a rate limit exceed too. You can show rate limit state by enabling .Debug logs in Logger (see [Logger](https://github.com/Kelmatou/LeagueAPI/wiki/Logger)).
+
+When developing your application with LeagueAPI you should think about how you use League's data cause it may impact performances. A good practice could be to save unique identifiers as they are used for a lot of methods. Like this you would save a request to get this identifier again. Finally, rate limit applies only on `league.riotAPI`.
