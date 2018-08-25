@@ -1,0 +1,68 @@
+# LeagueAPI - Documentation
+
+League API is a League of Legends Framework in Swift. It provides an easy way to get League's data into your iOS application.
+
+## 🚧 Installation 🚧
+
+League API is not yet compatible with *Carthage* or *CocoaPods*.
+The installation process steps are the following:
+* Download a Release version (or Github content but you may get a version with experimental changes).
+* Open LeagueAPI.xcodeproj and archive it for your desired platform (Simulator or iOS Generic Device).
+* In the created archive, you'll find *LeagueAPI.framework*. Drag and drop it in your project general settings -> Embedded Binaries.
+* If you can write `import LeagueAPI` in your project without compiler error, you're done. Great job! If you encounter a problem on this step, check if you selected the same platform as LeagueAPI.framework, then go back to your project, target settings ->
+Build Settings -> Framework Search Paths, then add the path to LeagueAPI.framework. If none of these helped you, open an issue describing your problem and I'll try to check it out as soon as possible.
+
+
+## 📋 Requirements 📋
+
+The only required element from framework user is a Riot API Key.
+You'll get one by visiting https://developer.riotgames.com. Create an account and on you dashboard, you'll be able to generate your key.
+By default, Riot will generate a 'Development Key', which expired in 24h. When your application is ready to be deployed and respects Riot API usage conditions, you can apply for a 'Production Key'.
+Please note that you should agree with [Riot API usage policy](https://developer.riotgames.com/policies.html)
+
+## 😈 First Blood 😈
+
+Starting using this framework requires you to create an instance of LeagueAPI by writing:
+
+`let league = LeagueAPI(APIToken: "*INSERT YOUR KEY HERE*")`
+
+## 🧐 And then? 🧐
+
+LeagueAPI has 2 major parts:
+* Riot API's methods
+* Other custom methods
+
+### Riot API <img src="https://www.riotgames.com/darkroom/original/06fc475276478d31c559355fa475888c:af22b5d4c9014d23b550ea646eb9dcaf/riot-logo-fist-only.png" width="44" height="40">
+
+Riot API provides data related to players, that are evolving when you play. LeagueAPI offers a safe (all problems such as key's rate limit are handled)  wrapper on this Riot service. It is accessible from `league.riotAPI`. From there, you'll access many informations on:
+
+* [Champion Mastery](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Ranked/Leagues](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Server Status](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Match History](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Spectator/Live Game](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Summoners](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Verification Code](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Tournament Stub](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Tournament](https://github.com/Kelmatou/LeagueAPI/wiki) (Not available yet)
+
+### Custom Methods 
+
+Some League of Legends data only change with patches (champions, items...). Those data can be found directly with out created LeagueAPI instance `league`. You'll be able to get data on:
+
+* [Patch](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Profile Icons](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Items](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Summoner Spells](https://github.com/Kelmatou/LeagueAPI/wiki)
+* [Runes](https://github.com/Kelmatou/LeagueAPI/wiki)
+
+## Make LeagueAPI Grow Up!
+
+If anything you wanted was missing, do not hesitate to open an issue or create a pull request. It could help future developers.
+If you found LeagueAPI helpfull or cool to use don't hesitate to promote it by adding a ⭐️ 😉
+
+## Author
+
+Antoine Clop (Kelmatou)
