@@ -4,13 +4,39 @@ League API is a League of Legends Framework in Swift. It provides an easy way to
 
 ## 🚧 Installation 🚧
 
-League API is not yet compatible with *Carthage* or *CocoaPods*.
-The installation process steps are the following:
-* Download a Release version (or Github content but you may get a version with experimental changes).
-* Open LeagueAPI.xcodeproj and archive it for your desired platform (Simulator or iOS Generic Device).
-* In the created archive, you'll find *LeagueAPI.framework*. Drag and drop it in your project general settings -> Embedded Binaries.
-* If you can write `import LeagueAPI` in your project without compiler error, you're done. Great job! If you encounter a problem on this step, check if you selected the same platform as LeagueAPI.framework, then go back to your project, target settings ->
-Build Settings -> Framework Search Paths, then add the path to LeagueAPI.framework. If none of these helped you, open an issue describing your problem and I'll try to check it out as soon as possible.
+### Carthage
+
+* Go in your project, in the folder where is located *YourProject.xcodeproj*.
+* Create a file named *Cartfile* and write `github "Kelmatou/LeagueAPI"` in it.
+* Run `carthage bootstrap --platform iOS` in Terminal.
+* Open *YourProject.xcodeproj* and go to target General settings.
+* Add LeagueAPI.framework in Embedded Binaries.
+* If you can write `import LeagueAPI` in your project without compiler error, you're done. Great job! If it is not the case, read the troubleshooting section below.
+
+### CocoaPods
+
+* Go in your project, in the folder where is located *YourProject.xcodeproj*.
+* Run `pod init`.
+* Open Podfile for editing (do not use Textedit as it will insert invalid characters).
+* Right under "use_frameworks!", write `pod 'LeagueAPI'`.
+* Run `pod install`.
+* A *YourProject.xcworkspace* was created. From now, you should open this file instead of *YourProject.xcodeproj*.
+* If you can write `import LeagueAPI` in your project without compiler error, you're done. Great job! If it is not the case, you can open an issue so that I can look at your problem.
+
+### Manual
+* Download a Release version [here](https://github.com/Kelmatou/LeagueAPI/releases) (or Github content but you may get a version with experimental changes).
+* Open *LeagueAPI/LeagueAPI.xcodeproj*.
+* Select LeagueAPI-Release scheme and build it (play button or cmd+b) for your desired platform (Simulator or iOS Generic Device).
+* In the Project Navigator, you'll find a folder Products with *LeagueAPI.framework*. Drag and drop it in your project general settings -> Embedded Binaries.
+* If you can write `import LeagueAPI` in your project without compiler error, you're done. Great job! If you encounter a problem on this step, check if you selected the same platform as LeagueAPI.framework in you project's destination target (Simulator or iOS device). If it does not solve your problem, read the troubleshooting section below.
+
+### Troubleshooting
+
+This section lists main solutions to be able to `import LeagueAPI` in your project.
+
+* Go back to your project, target settings -> Build Settings -> Framework Search Paths, then add the path to LeagueAPI.framework.
+
+If none of these helped you, open an issue describing your problem and I'll try to check it out as soon as possible.
 
 
 ## 📋 Requirements 📋
