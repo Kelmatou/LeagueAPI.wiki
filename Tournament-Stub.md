@@ -26,8 +26,11 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
+guard let spectatorType = SpectatorType(.None) else { return }
+guard let pickType = PickType(.TournamentDraft) else { return }
+guard let mapType = MapType(.SummonersRift) else { return }
 guard let tournamentRegion = TournamentRegion(.EUW) else { return }
-guard let tournamentInfo = TournamentInfo(spectatorType: .None, teamSize: 5, pickType: .TournamentDraft, allowedSummonerIds: [SummonerId(25868137)], mapType: .SummonersRift, metadata: "Other informations") else { return }
+guard let tournamentInfo = TournamentInfo(spectatorType: spectatorType, teamSize: 5, pickType: pickType, allowedSummonerIds: [SummonerId(25868137)], mapType: mapType, metadata: "Other informations") else { return }
 league.riotAPI.newStubTournament(hostRegion: tournamentRegion, named: "My League Tournament", hostUrl: "https://myLeagueTournament.com", amount: 7, info: tournamentInfo) { (result, errorMsg) in
     if let (providerId, tournamentId, tournamentCodes) = result {
         print("Success!")
@@ -96,7 +99,10 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-guard let tournamentInfo = TournamentInfo(spectatorType: .None, teamSize: 5, pickType: .TournamentDraft, allowedSummonerIds: [SummonerId(25868137)], mapType: .SummonersRift, metadata: "Other informations") else { return }
+guard let spectatorType = SpectatorType(.None) else { return }
+guard let pickType = PickType(.TournamentDraft) else { return }
+guard let mapType = MapType(.SummonersRift) else { return }
+guard let tournamentInfo = TournamentInfo(spectatorType: spectatorType, teamSize: 5, pickType: pickType, allowedSummonerIds: [SummonerId(25868137)], mapType: mapType, metadata: "Other informations") else { return }
 league.riotAPI.createStubTournamentCode(tournamentId: TournamentId(44), amount: 7, info: tournamentInfo) { (tournamentCodes, errorMsg) in
     if let tournamentCodes = tournamentCodes {
         print("Success!")
