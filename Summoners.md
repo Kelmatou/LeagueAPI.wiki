@@ -42,7 +42,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getSummonerByAccountId(accountId: AccountId(30118463), on: .EUW) { (summoner, errorMsg) in
+league.riotAPI.getSummonerByAccountId(accountId: AccountId("DLxCapBHUF7dip1I0o5rDxZqSfwRVUko17Am6pweQalE5Q"), on: .EUW) { (summoner, errorMsg) in
     if let summoner = summoner {
         print("Success!")
     }
@@ -64,7 +64,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getSummoner(by: SummonerId(25868137), on: .EUW) { (summoner, errorMsg) in
+league.riotAPI.getSummoner(by: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (summoner, errorMsg) in
     if let summoner = summoner {
         print("Success!")
     }
