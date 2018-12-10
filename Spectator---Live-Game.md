@@ -19,7 +19,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getLiveGame(by: SummonerId(25868137), on: .EUW) { (liveGame, errorMsg) in
+league.riotAPI.getLiveGame(by: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (liveGame, errorMsg) in
     if let liveGame = liveGame {
         print("Success!")
     }
