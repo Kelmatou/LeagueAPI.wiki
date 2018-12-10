@@ -5,8 +5,9 @@ Summoners are League of Legends players. Using Riot API will often require infor
 ## Methods
 
 * Summoner(byName: String, on: Region)
-* SummonerByAccountId(accountId: AccountId, on: Region)
+* Summoner(by: AccountId, on: Region)
 * Summoner(by: SummonerId, on: Region)
+* Summoner(by: SummonerPuuid, on: Region)
 
 ## Summoner (by Name)
 
@@ -30,7 +31,7 @@ league.riotAPI.getSummoner(byName: "Sc0ra", on: .EUW) { (summoner, errorMsg) in
 }
 ```
 
-## SummonerByAccountId
+## Summoner (by AccountId)
 
 ### Parameters
 
@@ -42,7 +43,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getSummonerByAccountId(accountId: AccountId("DLxCapBHUF7dip1I0o5rDxZqSfwRVUko17Am6pweQalE5Q"), on: .EUW) { (summoner, errorMsg) in
+league.riotAPI.getSummoner(by: AccountId("DLxCapBHUF7dip1I0o5rDxZqSfwRVUko17Am6pweQalE5Q"), on: .EUW) { (summoner, errorMsg) in
     if let summoner = summoner {
         print("Success!")
     }
@@ -67,6 +68,28 @@ Since this method is asynchrone, there is not return value. Response will be pro
 league.riotAPI.getSummoner(by: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (summoner, errorMsg) in
     if let summoner = summoner {
         print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## Summoner (by SummonerPuuid)
+
+### Parameters
+
+* SummonerPuuid: Represents the unique identifier of a summoner.
+* Region: The region where Summoner is playing.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(Summoner?, String?)`. Summoner contains all information about a summoner, such as summonerName, summonerAccountId. Result will be nil only if summoner with SummonerId was not found on this Region. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getSummoner(by: SummonerPuuid("8O-V8DGHm3YimSunwz6I6lntBnJVpPexIso6so6DtgXBZMNPnuktCigiLS7AXniMmqJFUvoc3Zrrzw"), on: .EUW) { (summoner, errorMsg) in
+    if let summoner = summoner {
+        print("Success")
     }
     else {
         print("Request failed cause: \(errorMsg ?? "No error description")")
