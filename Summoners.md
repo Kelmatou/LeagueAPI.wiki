@@ -2,6 +2,10 @@
 
 Summoners are League of Legends players. Using Riot API will often require information such as SummonerId, AccountId or SummonerName.
 
+## Identifiers
+
+Since Riot API v4 released in early december 2018, summoner identifiers such as **AccountId**, **SummonerId** and **SummonerPuuid** are encrypted using sender's API key. This means those values will be different each time you regenerate your key.
+
 ## Methods
 
 * Summoner(byName: String, on: Region)
