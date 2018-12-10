@@ -68,7 +68,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getRankedPositions(for: SummonerId(25868137), on: .EUW) { (rankedPositions, errorMsg) in
+league.riotAPI.getRankedPositions(for: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (rankedPositions, errorMsg) in
     if let rankedPositions = rankedPositions {
         print("Success!")
     }
@@ -92,7 +92,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 
 ```swift
 guard let queue = Queue(.RankedSolo5V5) else { return }
-league.riotAPI.getRankedPosition(for: SummonerId(25868137), in: queue, on: .EUW) { (rankedPosition, errorMsg) in
+league.riotAPI.getRankedPosition(for: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), in: queue, on: .EUW) { (rankedPosition, errorMsg) in
     if let rankedPosition = rankedPosition {
         print("Success!")
     }
