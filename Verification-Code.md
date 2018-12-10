@@ -18,7 +18,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getThirdPartyVerificationCode(by: SummonerId(25868137), on: .EUW) { (verificationCode, errorMsg) in
+league.riotAPI.getThirdPartyVerificationCode(by: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (verificationCode, errorMsg) in
     if let verificationCode = verificationCode {
         print("Success!")
     }
