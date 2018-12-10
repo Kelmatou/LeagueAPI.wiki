@@ -20,7 +20,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getChampionMasteries(by: SummonerId(25868137), on: .EUW) { (championMasteries, errorMsg) in
+league.riotAPI.getChampionMasteries(by: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (championMasteries, errorMsg) in
     if let championMasteries = championMasteries {
         print("Success!")
     }
@@ -43,7 +43,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getChampionMastery(by: SummonerId(25868137), for: ChampionId(103), on: .EUW) { (championMastery, errorMsg) in
+league.riotAPI.getChampionMastery(by: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), for: ChampionId(103), on: .EUW) { (championMastery, errorMsg) in
     if let championMastery = championMastery {
         print("Success!")
     }
@@ -65,7 +65,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.riotAPI.getMasteryScore(for: SummonerId(25868137), on: .EUW) { (masteryScore, errorMsg) in
+league.riotAPI.getMasteryScore(for: SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8"), on: .EUW) { (masteryScore, errorMsg) in
     if let masteryScore = masteryScore {
         print("Success!")
     }
