@@ -15,5 +15,6 @@ If you can't find the answer to your question, do not hesitate opening an issue!
 
 ### Types
 
+* [DataDragon Images](https://github.com/Kelmatou/LeagueAPI/wiki/DataDragon-Images)
 * [Datetime](https://github.com/Kelmatou/LeagueAPI/wiki/Datetime)
 * [Identifiers](https://github.com/Kelmatou/LeagueAPI/wiki/Identifiers)
