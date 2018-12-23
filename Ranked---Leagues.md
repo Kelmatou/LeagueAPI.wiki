@@ -5,6 +5,7 @@ Leagues are group of summoners of the same skill level. The following methods ca
 ## Methods
 
 * ChallengerLeague(for: Queue, on: Region)
+* GrandMasterLeague(for: Queue, on: Region)
 * MasterLeague(for: Queue, on: Region)
 * RankedPositions(for: SummonerId, on: Region)
 * RankedPosition(for: SummonerId, in: Queue, on: Region)
@@ -30,6 +31,29 @@ league.riotAPI.getChallengerLeague(for: queue, on: .EUW) { (league, errorMsg) in
         else {
             print("Request failed cause: \(errorMsg ?? "No error description")")
         }
+}
+```
+
+## GrandMasterLeague
+
+### Parameters
+
+* Queue: The ranked queue of desired grand master league. To create a Queue object, you'll be asked for an enum parameter containing *.Unknown*. Do not use this value or nil will be returned by initializer. This value is present only for internal usage and keeping compatibility with future Riot API queue values.
+* Region: The region of desired grand master league.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(League?, String?)`. League contains all league related informations and will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+guard let queue = Queue(.RankedSolo5V5) else { return }
+league.riotAPI.getGrandMasterLeague(for: queue, on: .EUW) { (league, errorMsg) in
+    if let league = league {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
 }
 ```
 
