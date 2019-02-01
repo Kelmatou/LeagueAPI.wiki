@@ -10,6 +10,8 @@ Leagues are group of summoners of the same skill level. The following methods ca
 * RankedPositions(for: SummonerId, on: Region)
 * RankedPosition(for: SummonerId, in: Queue, on: Region)
 * League(by: LeagueId, on: Region)
+* PositionalRankQueues(on: Region)
+* PositionalQueue(on: Region, queue: Queue, division: RankedDivision, position: GameRole, page: Int = 0)
 
 ## ChallengerLeague
 
@@ -140,6 +142,54 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ```swift
 league.riotAPI.getLeague(by: LeagueId("e817b750-fc49-11e7-97bd-c81f66dd0e0d"), on: .EUW) { (league, errorMsg) in
     if let league = league {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## PositionalRankQueues
+
+### Parameters
+
+* Region: The region to execute the request against.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([String]?, String?)`. This method will be introduced with patch 9.3 and documentation will be completed then. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+league.riotAPI.getPositionalRankQueues(on: .EUW) { (positions, errorMsg) in
+    if let positions = positions {
+        print("Success!")
+    }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
+}
+```
+
+## PositionalQueue
+
+### Parameters
+
+* Region: The region to execute the request against.
+* Queue: The ranked queue desired.
+* RankedDivision: The full division desired (Tier + Division). Tier starts from IRON to DIAMOND and division starts from 4 ("IV") to 1 ("I").
+* GameRole: The role targeted (TOP, MID...).
+* Page: Optional parameter specifying the desired page result starting at 1.
+
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([RankedPosition]?, String?)`. This method will be introduced with patch 9.3 and documentation will be completed then. The String parameter contains the first error description encountered if existing.
+
+### Usage example
+
+```swift
+guard let queue = Queue(.RankedSolo5V5) else { return }
+guard let tier = RankedTier(.Diamond) else { return }
+league.riotAPI.getPositionalQueue(on: .EUW, queue: queue, division: RankedDivision(tier: tier, divisionRoman: "I"), position: .TOP) { (positions, errorMsg) in
+    if let positions = positions {
         print("Success!")
     }
     else {
