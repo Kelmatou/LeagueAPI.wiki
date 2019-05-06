@@ -2,7 +2,7 @@
 
 LeagueAPI has its own logger. It is accessible and fully manageable through static class `Logger`
 
-In contains 4 different channels:
+It contains 4 different channels:
 * Debug: precised internal informations on LeagueAPI actions. (disabled by default)
 * Print: general informations from LeagueAPI (enabled by default)
 * Warning: problems detected by LeagueAPI that may explain future errors. (enabled by default, should not be disabled)
