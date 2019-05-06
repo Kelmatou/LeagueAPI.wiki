@@ -31,7 +31,7 @@ league.getChampionDetails(byName: "Ahri") { (ahriDetails, errorMsg) in
     }
 }
 // We're making a second call for Xerath details but since it is asynchrone,
-// Ahri et Xerath requests will start together, no using cache performance help.
+// Ahri et Xerath requests will start together, not using cache performance help.
 league.getChampionDetails(byName: "Xerath") { (xerathDetails, errorMsg) in
     if let xerathDetails = xerathDetails {
         print("Success!")
@@ -95,7 +95,7 @@ We see that in the first case, requests are doubled. It may look like it was fas
 
 * clearCache()
 
-## PatchVersion
+## ClearCache
 
 ### Parameters
 
