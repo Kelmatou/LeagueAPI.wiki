@@ -12,7 +12,7 @@ Ranked Tiers represent the major division of a player in ranked games. It goes f
 
 * RankedTier: Represents the League Ranked Tier to get the image from.
 
-This method is synchrone, and will return the UIImage corresponding to the RankedTier parameter. Return value will be nil only if RankedTier is Unknown or Unranked.
+This method is synchrone, and will return the UIImage corresponding to the RankedTier parameter. Return value will be nil only if RankedTier is Unknown.
 
 ### Usage example
 
