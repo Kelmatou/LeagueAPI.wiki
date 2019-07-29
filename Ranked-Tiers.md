@@ -21,9 +21,6 @@ guard let rankedTier = RankedTier(.Diamond) else { return }
 if let rankedTierImage = league.getEmblem(for: rankedTier) {
     print("Success!")
 }
-else if rankedTier.tier == RankedTier.Tiers.Unranked {
-    print("Success: Unranked tier has no image")
-}
 else {
     print("Failure: Perhaps Unknown was provided, otherwise it is a LeagueAPI bug, please create an issue")
 }
