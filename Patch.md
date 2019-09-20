@@ -1,6 +1,6 @@
 # Patch
 
-Patch are League of Legends versions. A new patch is most of the time released every 2 weeks.
+Patch are League of Legends versions. A new patch is most of the time released every week.
 
 ## Methods
 
