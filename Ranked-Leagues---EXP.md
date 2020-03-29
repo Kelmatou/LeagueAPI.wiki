@@ -1,6 +1,6 @@
 # Ranked / Leagues - EXP
 
-Riot Games is introducing a new API method to get ranked entries. The only difference with the original Ranked/Leagues QueueEntries is that this new one can return entries for Challenger, Grand Master and Master leagues. **This is Experimental: in November they will device whether to keep it or not.** However if you already want to include it in your app, LeagueAPI supports this route from version 2.2.
+Riot Games is introducing a new API method to get ranked entries. The only difference with the original Ranked/Leagues QueueEntries is that this new one can return entries for Challenger, Grand Master and Master leagues. **This is Experimental: in November they will decide whether to keep it or not.** However if you already want to include it in your app, LeagueAPI supports this route from version 2.2.
 
 ## Methods
 
