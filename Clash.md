@@ -10,7 +10,7 @@ Clash tournament system in League of Legends. The following methods provide info
 * getClashTournament(by: TeamId, on: Region)
 * getClashTournament(by: TournamentId, on: Region)
 
-## GetClashPlayers (by SummonerId)
+## ClashPlayers
 
 ### Parameters
 
@@ -31,7 +31,7 @@ league.riotAPI.getClashPlayers(by: SummonerId("l1u59aGq69RycT9It-N-DjdxcVLauJsGX
 }
 ```
 
-## GetClashTeam (by TeamId)
+## ClashTeam
 
 ### Parameters
 
@@ -52,7 +52,7 @@ league.riotAPI.getClashTeam(by: TeamId("7c76ab62-8ad4-43d0-83a0-757e457e2f15"), 
 }
 ```
 
-## GetClashTournaments
+## ClashTournaments
 
 ### Parameters
 
@@ -72,7 +72,7 @@ league.riotAPI.getClashTournaments(on: .EUW) { (tournaments, errorMsg) in
 }
 ```
 
-## GetClashTournament (by TeamId)
+## ClashTournament (by TeamId)
 
 ### Parameters
 
@@ -93,7 +93,7 @@ league.riotAPI.getClashTournament(by: TeamId("7c76ab62-8ad4-43d0-83a0-757e457e2f
 }
 ```
 
-## GetClashTournament (by TournamentId)
+## ClashTournament (by TournamentId)
 
 ### Parameters
 
