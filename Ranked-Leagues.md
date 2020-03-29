@@ -29,9 +29,9 @@ league.riotAPI.getChallengerLeague(for: queue, on: .EUW) { (league, errorMsg) in
     if let league = league {
         print("Success!")
         }
-        else {
-            print("Request failed cause: \(errorMsg ?? "No error description")")
-        }
+    else {
+        print("Request failed cause: \(errorMsg ?? "No error description")")
+    }
 }
 ```
 
