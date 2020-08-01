@@ -4,8 +4,8 @@ TFT Match history contains methods to get TFT finished games. Those games contai
 
 ## Methods
 
-* TFTMatchList(by: [SummonerPuuid](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/SummonerPuuid.swift), on: [Region](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/Region.swift))
-* TFTMatch(by: [TFTGameId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TFTGameId.swift), on: [Region](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/Region.swift))
+* MatchList(by: [SummonerPuuid](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/SummonerPuuid.swift), on: [Region](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/Region.swift))
+* Match(by: [TFTGameId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TFTGameId.swift), on: [Region](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/Region.swift))
 
 ## TFTMatchList
 
@@ -19,7 +19,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.tftAPI.getTFTMatchList(by: SummonerPuuid("8O-V8DGHm3YimSunwz6I6lntBnJVpPexIso6so6DtgXBZMNPnuktCigiLS7AXniMmqJFUvoc3Zrrzw"), on: .EUW) { (gameIds, errorMsg) in
+league.tftAPI.getMatchList(by: SummonerPuuid("8O-V8DGHm3YimSunwz6I6lntBnJVpPexIso6so6DtgXBZMNPnuktCigiLS7AXniMmqJFUvoc3Zrrzw"), on: .EUW) { (gameIds, errorMsg) in
     if let gameIds = gameIds {
         print("Success!")
     }
@@ -41,7 +41,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.tftAPI.getTFTMatch(by: TFTGameId("EUW1_4210310480"), on: .EUW) { (game, errorMsg) in
+league.tftAPI.getMatch(by: TFTGameId("EUW1_4210310480"), on: .EUW) { (game, errorMsg) in
     if let game = game {
         print("Success!")
     }
