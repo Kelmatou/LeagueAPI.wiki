@@ -1,5 +1,9 @@
 # Champions (Detailed)
 
+**This page is archived**  
+**The documentation for this methods have moved to [Champions](https://github.com/Kelmatou/LeagueAPI/wiki/Champions) in version 3.0.0**  
+**If LeagueAPI version is <3.0.0, stay on this page**
+
 Champion methods exist in RiotAPI but only contain dynamic variables (isEnabled, isFree...). Champions in custom methods provide champion properties that are constant during a patch time. Those methods can search a champion from a name, which can be usefull to get champion's unique identifier (ChampionId)
 
 ## Methods
