@@ -13,7 +13,7 @@ The url is present only to let the developer create custom behavior in his appli
 Here is an example of how to get a profile icon UIImage:
 
 ```swift
-league.getProfileIcon(by: ProfileIconId(16)) { (profileIconInfo, errorMsg) in
+league.lolAPI.getProfileIcon(by: ProfileIconId(16)) { (profileIconInfo, errorMsg) in
     if let profileIconInfo = profileIconInfo {
         let imageWithUrl: ImageWithUrl = profileIconInfo.profileIcon
         imageWithUrl.getImage() { (image, errorMsg) in
