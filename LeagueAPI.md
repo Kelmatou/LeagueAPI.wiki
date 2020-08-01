@@ -76,11 +76,13 @@ Now use this instance everywhere, you shouldn't recreate the LeagueAPI variable.
 
 ## 🧐 And then? 🧐
 
-LeagueAPI has 2 major parts:
-* Riot API's methods
-* Other custom methods
+LeagueAPI is divided in 4 different APIs:
+* Riot API
+* League of Legends API
+* Team Fight Tactics API
+* Legends of Runnetera API
 
-### Riot API <img src="https://www.riotgames.com/darkroom/original/06fc475276478d31c559355fa475888c:af22b5d4c9014d23b550ea646eb9dcaf/riot-logo-fist-only.png" width="44" height="40">
+### Riot API
 
 Riot API provides data related to players, that are evolving when you play. LeagueAPI offers a safe (all problems such as key's rate limit are handled)  wrapper on this Riot service. It is accessible from `league.riotAPI`. From there, you'll access many informations on:
 
