@@ -4,7 +4,7 @@ Champions provide information about champion rotation. You obtain ChampionIds, w
 
 ## Methods
 
-* ChampionRotation(on: Region)
+* ChampionRotation(on: [Region](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/Region.swift))
 
 ## ChampionRotation
 
@@ -12,12 +12,12 @@ Champions provide information about champion rotation. You obtain ChampionIds, w
 
 * Region: A region to execute the request against.
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([ChampionRotations]?, String?)`. ChampionRotations contains champion rotation for new players (under a certain level, new players have a special rotation) and champion rotation for all the other players. It will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([ChampionRotations]?, String?)`. [ChampionRotations](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/ChampionRotations.swift) contains champion rotation for new players (under a certain level, new players have a special rotation) and champion rotation for all the other players. It will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
 ```swift
-league.riotAPI.getChampionRotation(on: .EUW) { (rotations, errorMsg) in
+league.lolAPI.getChampionRotation(on: .EUW) { (rotations, errorMsg) in
     if let rotations = rotations {
         print("Success")
     }
