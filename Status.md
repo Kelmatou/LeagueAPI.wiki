@@ -1,10 +1,10 @@
 # Service Status
 
-Service status list all incidents and updates converning all Riot services.
+Service status list all incidents and updates convering all Riot services.
 
 ## Methods
 
-* Status(on: Region)
+* Status(on: [Region](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/Region.swift))
 
 ## Status
 
@@ -12,12 +12,12 @@ Service status list all incidents and updates converning all Riot services.
 
 * Region: A region to get status.
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(ServiceStatus?, String?)`. ServiceStatus contains all services status informations and will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(ServiceStatus?, String?)`. [ServiceStatus](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/ServiceStatus.swift) contains all services status informations and will be nil only if an error occured. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
 ```swift
-league.riotAPI.getStatus(on: .EUW) { (status, errorMsg) in
+league.lolAPI.getStatus(on: .EUW) { (status, errorMsg) in
     if let status = status {
         print("Success!")
     }
