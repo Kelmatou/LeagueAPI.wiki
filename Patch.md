@@ -15,7 +15,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.getPatchVersion() { (currentPatchVersion, errorMsg) in
+league.lolAPI.getPatchVersion() { (currentPatchVersion, errorMsg) in
     if let currentPatchVersion = currentPatchVersion {
         print("Success!")
     }
