@@ -5,11 +5,11 @@ LeagueAPI also support official [Tournaments](https://github.com/Kelmatou/League
 
 ## Methods
 
-* newStubTournament(hostRegion: TournamentRegion, named: String, hostUrl: String, amount: Int? = nil, info: TournamentInfo)
-* createStubTournamentProvider(hostRegion: TournamentRegion, hostUrl: String)
-* createStubTournament(providerId: ProviderId, named: String)
-* createStubTournamentCode(tournamentId: TournamentId, amount: Int? = nil, info: TournamentInfo)
-* StubTournamentEvents(tournamentCode: TournamentCode)
+* newStubTournament(hostRegion: [TournamentRegion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/FrameworkModels/BodyRequestModels/TournamentRegion.swift), named: String, hostUrl: String, amount: Int? = nil, info: [TournamentInfo](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/FrameworkModels/BodyRequestModels/TournamentInfo.swift))
+* createStubTournamentProvider(hostRegion: [TournamentRegion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/FrameworkModels/BodyRequestModels/TournamentRegion.swift), hostUrl: String)
+* createStubTournament(providerId: [ProviderId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/ProviderId.swift), named: String)
+* createStubTournamentCode(tournamentId: [TournamentId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TournamentId.swift), amount: Int? = nil, info: [TournamentInfo](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/FrameworkModels/BodyRequestModels/TournamentInfo.swift))
+* StubTournamentEvents(tournamentCode: [TournamentCode](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TournamentCode.swift))
 
 ## newStubTournament
 
@@ -21,7 +21,7 @@ LeagueAPI also support official [Tournaments](https://github.com/Kelmatou/League
 * amount: Optional parameter specifying the number of TournamentCode to generate. Maximum value is 1000. If not specified, will be considered as 1.
 * TournamentInfo: Informations about the tournament policy including: spectator type, team size (minimum 1 and maximum 5), pick type, allowed summoners, map type.
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `((ProviderId, TournamentId, [TournamentCode])?, String?)`. Tuple is composed of Tournament providerId, TournamentId and a list of TournamentCode generated. It is equivalent as making calls to createStubTournamentProvider, createStubTournament and createStubTournamentCode. Result will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `((ProviderId, TournamentId, [TournamentCode])?, String?)`. Tuple is composed of Tournament [ProviderId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/ProviderId.swift), [TournamentId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TournamentId.swift) and a list of [TournamentCode](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TournamentCode.swift) generated. It is equivalent as making calls to createStubTournamentProvider, createStubTournament and createStubTournamentCode. Result will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
@@ -31,7 +31,7 @@ guard let pickType = PickType(.TournamentDraft) else { return }
 guard let mapType = MapType(.SummonersRift) else { return }
 guard let tournamentRegion = TournamentRegion(.EUW) else { return }
 guard let tournamentInfo = TournamentInfo(spectatorType: spectatorType, teamSize: 5, pickType: pickType, allowedSummonerIds: [SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8")], mapType: mapType, metadata: "Other informations") else { return }
-league.riotAPI.newStubTournament(hostRegion: tournamentRegion, named: "My League Tournament", hostUrl: "https://myLeagueTournament.com", amount: 7, info: tournamentInfo) { (result, errorMsg) in
+league.lolAPI.newStubTournament(hostRegion: tournamentRegion, named: "My League Tournament", hostUrl: "https://myLeagueTournament.com", amount: 7, info: tournamentInfo) { (result, errorMsg) in
     if let (providerId, tournamentId, tournamentCodes) = result {
         print("Success!")
     }
@@ -48,13 +48,13 @@ league.riotAPI.newStubTournament(hostRegion: tournamentRegion, named: "My League
 * TournamentRegion: The region hosting tournament. Currently, Korea cannot host tournament so providing .KR value as TournamentRegion will return nil.
 * hostUrl: The server's url hosting tournament. Must support protocol http (with port 80 open) or https (with port 443 open).
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(ProviderId?, String?)`. ProviderId is the unique identifier of the Provider (host and region) and will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(ProviderId?, String?)`. [ProviderId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/ProviderId.swift) is the unique identifier of the Provider (host and region) and will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
 ```swift
 guard let tournamentRegion = TournamentRegion(.EUW) else { return }
-league.riotAPI.createStubTournamentProvider(hostRegion: tournamentRegion, hostUrl: "https://myLeagueTournament.com") { (providerId, errorMsg) in
+league.lolAPI.createStubTournamentProvider(hostRegion: tournamentRegion, hostUrl: "https://myLeagueTournament.com") { (providerId, errorMsg) in
     if let providerId = providerId {
         print("Success!")
     }
@@ -71,12 +71,12 @@ league.riotAPI.createStubTournamentProvider(hostRegion: tournamentRegion, hostUr
 * ProviderId: Represents the unique identifier for a Provider. A provider is composed of a hostUrl and a region hosting tournament. See createStubTournamentProvider section above.
 * named: Tournament name.
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(TournamentId?, String?)`. TournamentId is the unique identifier of the Tournament instance (name and provider) and will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `(TournamentId?, String?)`. [TournamentId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TournamentId.swift) is the unique identifier of the Tournament instance (name and provider) and will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
 ```swift
-league.riotAPI.createStubTournament(providerId: ProviderId(43), named: "My League Tournament") { (tournamentId, errorMsg) in
+league.lolAPI.createStubTournament(providerId: ProviderId(43), named: "My League Tournament") { (tournamentId, errorMsg) in
     if let tournamentId = tournamentId {
         print("Success!")
     }
@@ -94,7 +94,7 @@ league.riotAPI.createStubTournament(providerId: ProviderId(43), named: "My Leagu
 * amount: Optional parameter specifying the number of TournamentCode to generate. Maximum value is 1000. If not specified, will be considered as 1.
 * TournamentInfo: Informations about the tournament policy including: spectator type, team size (minimum 1 and maximum 5), pick type, allowed summoners, map type.
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([TournamentCode]?, String?)`. TournamentCode array contains all code generated. Those code allows owner to access confidential game data about the tournament. Result will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([TournamentCode]?, String?)`. [TournamentCode](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TournamentCode.swift) array contains all code generated. Those code allows owner to access confidential game data about the tournament. Result will be nil only if parameter rule was broken. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
@@ -103,7 +103,7 @@ guard let spectatorType = SpectatorType(.None) else { return }
 guard let pickType = PickType(.TournamentDraft) else { return }
 guard let mapType = MapType(.SummonersRift) else { return }
 guard let tournamentInfo = TournamentInfo(spectatorType: spectatorType, teamSize: 5, pickType: pickType, allowedSummonerIds: [SummonerId("xc8IRVLGV1Gb75sbz8JoLdRvIJ_yAKNsSG1RBQVtnGZqZV8")], mapType: mapType, metadata: "Other informations") else { return }
-league.riotAPI.createStubTournamentCode(tournamentId: TournamentId(44), amount: 7, info: tournamentInfo) { (tournamentCodes, errorMsg) in
+league.lolAPI.createStubTournamentCode(tournamentId: TournamentId(44), amount: 7, info: tournamentInfo) { (tournamentCodes, errorMsg) in
     if let tournamentCodes = tournamentCodes {
         print("Success!")
     }
@@ -119,12 +119,12 @@ league.riotAPI.createStubTournamentCode(tournamentId: TournamentId(44), amount: 
 
 * TournamentCode: A code generated that allows user to access confidential game data about the tournament. See createStubTournamentCode section above.
 
-Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([TournamentEvent]?, String?)`. TournamentEvent array contains records of actions and changes in tournament and will be nil only if TournamentCode was not found or invalid. The String parameter contains the first error description encountered if existing.
+Since this method is asynchrone, there is not return value. Response will be provided with a handler closure with parameters: `([TournamentEvent]?, String?)`. [TournamentEvent](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/TournamentEvent.swift) array contains records of actions and changes in tournament and will be nil only if TournamentCode was not found or invalid. The String parameter contains the first error description encountered if existing.
 
 ### Usage example
 
 ```swift
-league.riotAPI.getStubTournamentEvents(tournamentCode: TournamentCode("Tournament Code")) { (events, errorMsg) in
+league.lolAPI.getStubTournamentEvents(tournamentCode: TournamentCode("Tournament Code")) { (events, errorMsg) in
     if let events = events {
         print("Success!")
     }
