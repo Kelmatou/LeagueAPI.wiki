@@ -4,7 +4,7 @@ Ranked Tiers represent the major division of a player in ranked games. It goes f
 
 ## Methods
 
-* GetEmblem(for: RankedTier)
+* GetEmblem(for: [RankedTier](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/RankedTier.swift))
 
 ## Get Emblem
 
@@ -18,7 +18,7 @@ This method is synchrone, and will return the UIImage corresponding to the Ranke
 
 ```swift
 guard let rankedTier = RankedTier(.Diamond) else { return }
-if let rankedTierImage = league.getEmblem(for: rankedTier) {
+if let rankedTierImage = league.lolAPI.getEmblem(for: rankedTier) {
     print("Success!")
 }
 else {
