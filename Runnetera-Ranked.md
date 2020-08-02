@@ -4,9 +4,9 @@ Runnetera ranked endpoint. There is currently only one method, that return the l
 
 ## Methods
 
-* getRunneteraLeaderboard(on: [WorldRegion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/WorldRegion.swift))
+* getLeaderboard(on: [WorldRegion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/RiotModels/RiotEnums/WorldRegion.swift))
 
-## GetRunneteraLeaderboard
+## GetLeaderboard
 
 ### Parameters
 
@@ -17,7 +17,7 @@ Since this method is asynchrone, there is not return value. Response will be pro
 ### Usage example
 
 ```swift
-league.lolAPI.getRunneteraLeaderboard(on: .America) { (players, errorMsg) in
+league.lorAPI.getLeaderboard(on: .America) { (players, errorMsg) in
     if let players = players {
         print("Success!")
     } else {
