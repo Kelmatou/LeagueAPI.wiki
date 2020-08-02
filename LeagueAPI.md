@@ -88,7 +88,7 @@ LeagueAPI is divided in 4 different APIs:
 Riot API returns information about Riot Games accounts for each player.  
 It is accessible from `league.riotAPI`. From there you'll access the methods for:
 
-* [Riot Accounts]()
+* [Riot Accounts](https://github.com/Kelmatou/LeagueAPI/wiki/Riot-Accounts)
 
 ### League of Legends API
 
