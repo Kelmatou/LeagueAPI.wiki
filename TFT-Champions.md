@@ -1,6 +1,6 @@
 # TFT Champions
 
-The following endpoints provide all details about items in Team Fight Tactics. It also includes icons for each one of them.
+The following endpoints provide all details about champions in Team Fight Tactics. It also includes icons for each one of them.
 
 ## Methods
 
@@ -8,7 +8,7 @@ The following endpoints provide all details about items in Team Fight Tactics. I
 * Champion(byName: String) -> [TFTChampion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTChampion.swift)?
 * Champions(byCost: Int) -> [[TFTChampion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTChampion.swift)]
 * Champions(withTrait: String) -> [[TFTChampion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTChampion.swift)]
-* Champions() -> [[TFTChampion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTChampion.swift)]
+* AllChampions() -> [[TFTChampion](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTChampion.swift)]
 
 ## Champion (by [TFTChampionId](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Types/TFTChampionId.swift))
 
