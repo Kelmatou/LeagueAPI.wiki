@@ -126,6 +126,10 @@ It is accessible through `league.tftAPI`. From there you'll find information for
 * [Summoners](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Summoners)
 * [Ranked](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Ranked-Leagues)
 * [Match History](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Match-History)
+* [Items](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Items)
+* [Champions](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Champions)
+* [Galaxies](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Galaxies)
+* [Traits](https://github.com/Kelmatou/LeagueAPI/wiki/TFT-Traits)
 
 ### Leagueof Runnetera
 
