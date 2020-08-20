@@ -50,7 +50,7 @@ if let galaxy = galaxy {
 
 ### Parameters
 
-The function will run synchronously and returns all items of TFT in a [TFTGalaxy](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTGalaxy.swift) Array.
+The function will run synchronously and returns all galaxies of TFT in a [TFTGalaxy](https://github.com/Kelmatou/LeagueAPI/blob/master/LeagueAPI/LeagueAPI/Models/TFTLocalModels/TFTGalaxy.swift) Array.
 
 ### Usage example
 
