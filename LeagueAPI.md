@@ -47,7 +47,7 @@ It is designed to be easy to use, taking advantage of Swift enums. It also comes
 
 ### Troubleshooting
 
-This section lists main solutions to be able to `import LeagueAPI` in your project.
+This section lists the main solutions to be able to `import LeagueAPI` in your project.
 
 * Go back to your project, target settings -> Build Settings -> Framework Search Paths, then add the path to LeagueAPI.framework.
 
