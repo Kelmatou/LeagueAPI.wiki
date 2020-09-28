@@ -21,7 +21,7 @@ The function will run synchronously and returns a [TFTChampion](https://github.c
 ### Usage example
 
 ```swift
-let champion = league.tftAPI.getChampion(byId: TFTChampionId("TFT3_Ahri"))
+let champion = league.tftAPI.getChampion(byId: TFTChampionId("TFT4_Ahri"))
 if let champion = champion {
     print("Success!")
 } else {
